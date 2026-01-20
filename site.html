@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astra Studios - N°1 France Modèles 3D Roblox</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+        }
+        
+        .header {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .logo-img {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #8B5CF6, #3B82F6);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: 900;
+            color: white;
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+        }
+        
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .brand-name {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #8B5CF6, #3B82F6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+        
+        .brand-tagline {
+            font-size: 11px;
+            color: #888;
+            letter-spacing: 3px;
+            font-weight: 600;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: #aaa;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        
+        .nav-link:hover {
+            color: #8B5CF6;
+        }
+        
+        .nav-link.active {
+            color: #8B5CF6;
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #8B5CF6, #6366F1);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #8B5CF6;
+            color: #8B5CF6;
+        }
+        
+        .btn-outline:hover {
+            background: #8B5CF6;
+            color: white;
+        }
+        
+        .cart-btn {
+            position: relative;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ef4444;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(59, 130, 246, 0.1));
+            padding: 80px 40px;
+            text-align: center;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff, #8B5CF6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero-subtitle {
+            font-size: 20px;
+            color: #aaa;
+            margin-bottom: 15px;
+        }
+        
+        .badge-top1 {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #000;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 800;
+            font-size: 14px;
+            margin-top: 20px;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+        }
+        
+        .stats-bar {
+            max-width: 1400px;
+            margin: 50px auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        
+        .stat-card {
+            background: rgba(139, 92, 246, 0.05);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 42px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #8B5CF6, #3B82F6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .stat-label {
+            color: #888;
+            margin-top: 10px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .section {
+            max-width: 1400px;
+            margin: 80px auto;
+            padding: 0 40px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 36px;
+            font-weight: 800;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: rgba(20, 20, 20, 0.8);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(139, 92, 246, 0.3);
+            border-color: #8B5CF6;
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            position: relative;
+        }
+        
+        .badge {
+            position: absolute;
+            top: 15px;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        
+        .badge-sale {
+            left: 15px;
+            background: #ef4444;
+            color: white;
+            animation: pulse 2s infinite;
+        }
+        
+        .badge-popular {
+            right: 15px;
+            background: #ffd700;
+            color: #000;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .product-info {
+            padding: 25px;
+        }
+        
+        .product-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .product-desc {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        
+        .price-container {
+            margin-bottom: 20px;
+        }
+        
+        .price-original {
+            color: #ef4444;
+            text-decoration: line-through;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        
+        .price-current {
+            font-size: 28px;
+            font-weight: 900;
+            color: #8B5CF6;
+        }
+        
+        .price-robux {
+            color: #aaa;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .product-actions {
+            display: grid;
+            gap: 10px;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .team-card {
+            background: rgba(20, 20, 20, 0.8);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-5px);
+            border-color: #8B5CF6;
+        }
+        
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8B5CF6, #3B82F6);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            border: 4px solid rgba(139, 92, 246, 0.3);
+        }
+        
+        .team-name {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .team-role {
+            color: #8B5CF6;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .team-bio {
+            color: #888;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: #1a1a1a;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .close-modal {
+            float: right;
+            font-size: 32px;
+            cursor: pointer;
+            color: #888;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: #fff;
+        }
+        
+        .google-login {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: white;
+            color: #333;
+            padding: 15px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 30px 0;
+            transition: all 0.3s;
+            border: none;
+            width: 100%;
+        }
+        
+        .google-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+        }
+        
+        .vendor-code-input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 10px;
+            color: white;
+            font-size: 14px;
+            margin: 10px 0;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 10px;
+            color: white;
+            font-size: 14px;
+            margin: 10px 0;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #8B5CF6;
+        }
+        
+        .cart-item {
+            background: rgba(139, 92, 246, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .admin-panel {
+            background: rgba(20, 20, 20, 0.8);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            padding: 40px;
+            border-radius: 20px;
+        }
+        
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .admin-tab {
+            padding: 15px 25px;
+            background: transparent;
+            border: none;
+            color: #888;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .admin-tab.active {
+            color: #8B5CF6;
+            border-bottom-color: #8B5CF6;
+        }
+        
+        .admin-content {
+            display: none;
+        }
+        
+        .admin-content.active {
+            display: block;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        th {
+            background: rgba(139, 92, 246, 0.1);
+            font-weight: 700;
+            color: #8B5CF6;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+            background: rgba(139, 92, 246, 0.1);
+            border-radius: 25px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8B5CF6, #3B82F6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .client-id {
+            font-size: 11px;
+            color: #666;
+            margin-top: 3px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            color: #aaa;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo-container">
+                <div class="logo-img">A</div>
+                <div class="brand-text">
+                    <div class="brand-name">Astra</div>
+                    <div class="brand-tagline">STUDIOS GROUPS</div>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <span class="nav-link active" id="navBoutique">Boutique</span>
+                <span class="nav-link" id="navTeam">Notre Équipe</span>
+            </nav>
+            
+            <div class="user-actions" id="userActions">
+                <button class="btn btn-outline" id="btnLogin">Connexion</button>
+                <button class="btn btn-primary cart-btn" id="btnCart">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="hero">
+        <h1>Modèles 3D Premium pour Roblox</h1>
+        <p class="hero-subtitle">Des créations uniques, de qualité professionnelle</p>
+        <div class="badge-top1">🏆 N°1 EN FRANCE - Plus de 50 000 créateurs satisfaits</div>
+    </div>
+    
+    <div class="stats-bar">
+        <div class="stat-card">
+            <div class="stat-number" id="totalProducts">0</div>
+            <div class="stat-label">Modèles disponibles</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">50K+</div>
+            <div class="stat-label">Clients satisfaits</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="totalViews">0</div>
+            <div class="stat-label">Vues ce mois</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="totalClients">0</div>
+            <div class="stat-label">Clients inscrits</div>
+        </div>
+    </div>
+    
+    <div id="productsSection" class="section">
+        <div class="section-header">
+            <h2 class="section-title">🔥 Nos Modèles en Promotion</h2>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+    
+    <div id="teamSection" class="section" style="display: none;">
+        <div class="section-header">
+            <h2 class="section-title">👥 Notre Équipe</h2>
+        </div>
+        <div class="team-grid" id="teamGrid"></div>
+    </div>
+    
+                <div id="vendorSection" class="section" style="display: none;">
+        <div class="admin-panel">
+            <h2 style="margin-bottom: 30px;">👨‍💼 Panel Vendeur Astra</h2>
+            
+            <div style="background: rgba(139, 92, 246, 0.1); padding: 20px; border-radius: 10px; margin-bottom: 30px; border: 1px solid rgba(139, 92, 246, 0.3);">
+                <h3 style="margin-bottom: 15px;">⚙️ Configuration Discord Webhook</h3>
+                <input type="url" id="webhookUrl" placeholder="https://discord.com/api/webhooks/..." style="margin-bottom: 10px;">
+                <button class="btn btn-primary" id="btnSaveWebhook" style="width: 100%;">Sauvegarder Webhook</button>
+                <p style="color: #888; font-size: 12px; margin-top: 10px;">
+                    📝 Pour créer un webhook Discord : Paramètres serveur → Intégrations → Webhooks → Nouveau webhook
+                </p>
+            </div>
+            
+            <div class="admin-tabs">
+                <button class="admin-tab active" id="tabStats">📊 Statistiques</button>
+                <button class="admin-tab" id="tabProducts">📦 Produits</button>
+                <button class="admin-tab" id="tabClients">👥 Clients</button>
+                <button class="admin-tab" id="tabAdd">➕ Ajouter Produit</button>
+            </div>
+            
+            <div id="statsContent" class="admin-content active">
+                <h3 style="margin-bottom: 20px;">Produits les plus vus</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Produit</th>
+                            <th>Vues</th>
+                            <th>Clics</th>
+                            <th>Ventes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="statsTableBody"></tbody>
+                </table>
+            </div>
+            
+            <div id="productsContent" class="admin-content">
+                <h3 style="margin-bottom: 20px;">Gestion des produits</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nom</th>
+                            <th>Prix</th>
+                            <th>Promo</th>
+                            <th>Robux</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody"></tbody>
+                </table>
+            </div>
+            
+            <div id="clientsContent" class="admin-content">
+                <h3 style="margin-bottom: 20px;">Base de données clients</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID Client</th>
+                            <th>Nom</th>
+                            <th>Email</th>
+                            <th>Date inscription</th>
+                            <th>Achats</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clientsTableBody"></tbody>
+                </table>
+            </div>
+            
+            <div id="addContent" class="admin-content">
+                <h3 style="margin-bottom: 20px;">Ajouter un nouveau modèle 3D</h3>
+                <div class="form-group">
+                    <label>Nom du modèle</label>
+                    <input type="text" id="inputName" placeholder="Ex: Dragon 3D Légendaire">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="inputDesc" rows="3" placeholder="Description détaillée du modèle..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Prix original (€)</label>
+                    <input type="number" id="inputPrice" placeholder="45">
+                </div>
+                <div class="form-group">
+                    <label>Prix en promotion (€)</label>
+                    <input type="number" id="inputSalePrice" placeholder="29">
+                </div>
+                <div class="form-group">
+                    <label>Prix en Robux</label>
+                    <input type="number" id="inputRobux" placeholder="490">
+                </div>
+                <div class="form-group">
+                    <label>Lien Gamepass Roblox</label>
+                    <input type="url" id="inputRobuxLink" placeholder="https://www.roblox.com/game-pass/123456789">
+                </div>
+                <div class="form-group">
+                    <label>Emoji/Icône</label>
+                    <input type="text" id="inputEmoji" placeholder="🐉" maxlength="2">
+                </div>
+                <button class="btn btn-primary" id="btnAddProduct" style="width: 100%;">
+                    Ajouter le produit
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Connexion -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeLogin">&times;</span>
+            <h2 style="margin-bottom: 20px;">Connexion à Astra Studios</h2>
+            <p style="color: #888; margin-bottom: 20px;">Connectez-vous pour accéder à votre compte</p>
+            
+            <button class="google-login" id="btnGoogleLogin">
+                <svg width="20" height="20" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+                Se connecter avec Google
+            </button>
+            
+            <p style="text-align: center; color: #666; margin: 20px 0;">ou</p>
+            
+            <input type="text" id="vendorCodeInput" class="vendor-code-input" placeholder="Code vendeur professionnel">
+            <button class="btn btn-outline" id="btnVendorLogin" style="width: 100%;">
+                Connexion Vendeur Pro
+            </button>
+        </div>
+    </div>
+    
+    <!-- Modal Panier -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeCart">&times;</span>
+            <h2 style="margin-bottom: 30px;">🛒 Votre Panier</h2>
+            <div id="cartItems"></div>
+            <button class="btn btn-primary" id="btnCheckout" style="width: 100%; margin-top: 20px;">
+                Commander maintenant
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ========== DONNÉES ==========
+        let products = [
+            { id: 1, name: 'Dragon 3D Légendaire', desc: 'Modèle ultra-détaillé avec 20+ animations', price: 45, salePrice: 29, robux: 490, emoji: '🐉', views: 0, clicks: 0, sales: 0 },
+            { id: 2, name: 'Pack Armes Futuristes', desc: '25 armes sci-fi avec effets VFX', price: 60, salePrice: 39, robux: 630, emoji: '🔫', views: 0, clicks: 0, sales: 0 },
+            { id: 3, name: 'Château Médiéval Pro', desc: 'Construction complète + intérieur', price: 80, salePrice: 55, robux: 840, emoji: '🏰', views: 0, clicks: 0, sales: 0 },
+            { id: 4, name: 'Robot Combat Elite', desc: 'Robot animé avec IA intégrée', price: 70, salePrice: 49, robux: 700, emoji: '🤖', views: 0, clicks: 0, sales: 0 }
+        ];
+
+        const team = [
+            { name: 'Alexandre "Alex" Martin', role: 'CEO & Fondateur', emoji: '👨‍💼', bio: 'Expert 3D depuis 8 ans, ancien développeur chez Ubisoft' },
+            { name: 'Sarah "Sarahy" Dubois', role: 'Lead Designer 3D', emoji: '👩‍🎨', bio: 'Spécialiste modélisation organique et animation' },
+            { name: 'Thomas "Tom" Bernard', role: 'Développeur Principal', emoji: '👨‍💻', bio: 'Expert Roblox Studio et scripting Lua' },
+            { name: 'Marie "Mary" Leroy', role: 'Directrice Artistique', emoji: '👩‍🎨', bio: 'Designer graphique et direction créative' }
+        ];
+
+        let cart = [];
+        let currentUser = null;
+        let clients = [];
+        const VENDOR_CODE = 'ASTRA2025';
+
+        // ========== COOKIES ==========
+        function setCookie(name, value) {
+            const data = JSON.stringify(value);
+            const d = new Date();
+            d.setTime(d.getTime() + (365 * 24 * 60 * 60 * 1000));
+            document.cookie = name + "=" + encodeURIComponent(data) + ";expires=" + d.toUTCString() + ";path=/";
+        }
+
+        function getCookie(name) {
+            const nameEQ = name + "=";
+            const ca = document.cookie.split(';');
+            for (let i = 0; i < ca.length; i++) {
+                let c = ca[i].trim();
+                if (c.indexOf(nameEQ) === 0) {
+                    try {
+                        return JSON.parse(decodeURIComponent(c.substring(nameEQ.length)));
+                    } catch (e) {
+                        return null;
+                    }
+                }
+            }
+            return null;
+        }
+
+        // ========== INITIALISATION ==========
+        function init() {
+            loadData();
+            setupEventListeners();
+            render();
+        }
+
+        function loadData() {
+            const savedProducts = getCookie('astra_products');
+            const savedClients = getCookie('astra_clients');
+            const savedCart = getCookie('astra_cart');
+            const savedUser = getCookie('astra_user');
+            const savedWebhook = getCookie('astra_webhook');
+
+            if (savedProducts) products = savedProducts;
+            if (savedClients) clients = savedClients;
+            if (savedCart) cart = savedCart;
+            if (savedWebhook) {
+                webhookUrl = savedWebhook;
+                if (document.getElementById('webhookUrl')) {
+                    document.getElementById('webhookUrl').value = webhookUrl;
+                }
+            }
+            if (savedUser) {
+                currentUser = savedUser;
+                updateUserUI();
+            }
+        }
+
+        function setupEventListeners() {
+            document.getElementById('btnLogin').addEventListener('click', () => openModal('loginModal'));
+            document.getElementById('btnCart').addEventListener('click', openCart);
+            document.getElementById('closeLogin').addEventListener('click', () => closeModal('loginModal'));
+            document.getElementById('closeCart').addEventListener('click', () => closeModal('cartModal'));
+            document.getElementById('btnGoogleLogin').addEventListener('click', loginGoogle);
+            document.getElementById('btnVendorLogin').addEventListener('click', loginVendor);
+            document.getElementById('btnCheckout').addEventListener('click', checkout);
+            document.getElementById('btnAddProduct').addEventListener('click', addProduct);
+            
+            document.getElementById('navBoutique').addEventListener('click', () => showSection('products'));
+            document.getElementById('navTeam').addEventListener('click', () => showSection('team'));
+            
+            document.getElementById('tabStats').addEventListener('click', () => showAdminTab('stats'));
+            document.getElementById('tabProducts').addEventListener('click', () => showAdminTab('products'));
+            document.getElementById('tabClients').addEventListener('click', () => showAdminTab('clients'));
+            document.getElementById('tabAdd').addEventListener('click', () => showAdminTab('add'));
+            
+            const saveWebhookBtn = document.getElementById('btnSaveWebhook');
+            if (saveWebhookBtn) {
+                saveWebhookBtn.addEventListener('click', saveWebhook);
+            }
+        }
+
+        // ========== AFFICHAGE ==========
+        function render() {
+            renderProducts();
+            renderTeam();
+            updateStats();
+            updateCartCount();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = products.map(p => {
+                trackView(p.id);
+                const discount = Math.round(((p.price - p.salePrice) / p.price) * 100);
+                const isPopular = p.views > 5;
+                
+                return `
+                    <div class="product-card" onclick="trackClick(${p.id})">
+                        <div class="product-image">
+                            ${p.emoji}
+                            <div class="badge badge-sale">-${discount}% PROMO</div>
+                            ${isPopular ? '<div class="badge badge-popular">🔥 POPULAIRE</div>' : ''}
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">${p.name}</div>
+                            <div class="product-desc">${p.desc}</div>
+                            <div class="price-container">
+                                <span class="price-original">${p.price}€</span>
+                                <div class="price-current">${p.salePrice}€</div>
+                                <div class="price-robux">ou ${p.robux} Robux</div>
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary" onclick="addToCart(${p.id}, 'euro'); event.stopPropagation();">
+                                    Acheter ${p.salePrice}€
+                                </button>
+                                <button class="btn btn-outline" onclick="addToCart(${p.id}, 'robux'); event.stopPropagation();">
+                                    Acheter ${p.robux} Robux
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderTeam() {
+            const grid = document.getElementById('teamGrid');
+            grid.innerHTML = team.map(member => `
+                <div class="team-card">
+                    <div class="team-avatar">${member.emoji}</div>
+                    <div class="team-name">${member.name}</div>
+                    <div class="team-role">${member.role}</div>
+                    <div class="team-bio">${member.bio}</div>
+                </div>
+            `).join('');
+        }
+
+        function updateStats() {
+            const totalViews = products.reduce((sum, p) => sum + p.views, 0);
+            document.getElementById('totalProducts').textContent = products.length;
+            document.getElementById('totalViews').textContent = totalViews;
+            document.getElementById('totalClients').textContent = clients.length;
+        }
+
+        function updateCartCount() {
+            document.getElementById('cartCount').textContent = cart.length;
+        }
+
+        // ========== TRACKING ==========
+        function trackView(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                product.views++;
+                setCookie('astra_products', products);
+            }
+        }
+
+        function trackClick(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                product.clicks++;
+                setCookie('astra_products', products);
+                updateStats();
+            }
+        }
+
+        // ========== PANIER ==========
+        function addToCart(productId, currency) {
+            if (!currentUser) {
+                alert('⚠️ Veuillez vous connecter pour acheter');
+                openModal('loginModal');
+                return;
+            }
+            
+            const product = products.find(p => p.id === productId);
+            cart.push({ ...product, currency });
+            setCookie('astra_cart', cart);
+            updateCartCount();
+            alert('✅ ' + product.name + ' ajouté au panier !');
+        }
+
+        function openCart() {
+            const itemsDiv = document.getElementById('cartItems');
+            
+            if (cart.length === 0) {
+                itemsDiv.innerHTML = '<p style="text-align: center; color: #888; padding: 40px 0;">Votre panier est vide</p>';
+            } else {
+                itemsDiv.innerHTML = cart.map((item, i) => `
+                    <div class="cart-item">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <strong>${item.emoji} ${item.name}</strong><br>
+                                <span style="color: #8B5CF6; font-size: 18px; font-weight: 700;">
+                                    ${item.currency === 'euro' ? item.salePrice + '€' : item.robux + ' Robux'}
+                                </span>
+                            </div>
+                            <button class="btn" onclick="removeFromCart(${i})" style="background: #ef4444; color: white; padding: 8px 15px;">
+                                Retirer
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            openModal('cartModal');
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            setCookie('astra_cart', cart);
+            updateCartCount();
+            openCart();
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('❌ Votre panier est vide');
+                return;
+            }
+            
+            const hasRobux = cart.some(item => item.currency === 'robux');
+            const robuxItems = cart.filter(item => item.currency === 'robux');
+            
+            if (hasRobux && robuxItems.length > 0) {
+                const item = robuxItems[0];
+                const product = products.find(p => p.id === item.id);
+                
+                if (product && product.robuxLink) {
+                    alert('🎮 Vous allez être redirigé vers Roblox pour acheter le gamepass.\n\n⚠️ IMPORTANT: Après l\'achat, revenez sur cette page et confirmez votre achat pour recevoir le produit !');
+                    window.open(product.robuxLink, '_blank');
+                    
+                    setTimeout(() => {
+                        const confirmed = confirm('✅ Avez-vous bien acheté le gamepass Roblox ?\n\nCliquez sur OK si l\'achat est terminé.');
+                        if (confirmed) {
+                            completeRobuxPurchase(item);
+                        }
+                    }, 3000);
+                    return;
+                }
+            }
+            
+            alert('✅ Commande confirmée !\n💳 Paiement sécurisé via Stripe (dans une vraie boutique)');
+            completePurchase();
+        }
+
+        async function completeRobuxPurchase(item) {
+            const product = products.find(p => p.id === item.id);
+            if (product) product.sales++;
+            
+            const client = clients.find(c => c.email === currentUser.email);
+            if (client) client.purchases++;
+            
+            await sendDiscordNotification({
+                productName: item.name,
+                price: item.robux + ' Robux',
+                clientName: currentUser.name,
+                clientId: currentUser.clientId,
+                paymentMethod: 'Robux Gamepass'
+            });
+            
+            setCookie('astra_products', products);
+            setCookie('astra_clients', clients);
+            
+            cart = cart.filter(cartItem => cartItem.id !== item.id);
+            setCookie('astra_cart', cart);
+            updateCartCount();
+            closeModal('cartModal');
+            updateStats();
+            
+            alert('🎉 Achat confirmé !\nMerci pour votre achat ! Vous allez recevoir votre modèle 3D par email.');
+        }
+
+        function completePurchase() {
+            cart.forEach(item => {
+                const product = products.find(p => p.id === item.id);
+                if (product) product.sales++;
+                
+                sendDiscordNotification({
+                    productName: item.name,
+                    price: item.currency === 'euro' ? item.salePrice + '€' : item.robux + ' Robux',
+                    clientName: currentUser.name,
+                    clientId: currentUser.clientId,
+                    paymentMethod: item.currency === 'euro' ? 'Carte Bancaire' : 'Robux'
+                });
+            });
+            
+            const client = clients.find(c => c.email === currentUser.email);
+            if (client) client.purchases += cart.length;
+            
+            setCookie('astra_products', products);
+            setCookie('astra_clients', clients);
+            
+            cart = [];
+            setCookie('astra_cart', cart);
+            updateCartCount();
+            closeModal('cartModal');
+            updateStats();
+        }
+
+        async function sendDiscordNotification(data) {
+            if (!webhookUrl) {
+                console.log('Pas de webhook Discord configuré');
+                return;
+            }
+
+            const embed = {
+                title: '🛒 Nouvelle Vente Astra Studios !',
+                color: 9055415,
+                fields: [
+                    {
+                        name: '📦 Produit',
+                        value: data.productName,
+                        inline: true
+                    },
+                    {
+                        name: '💰 Prix',
+                        value: data.price,
+                        inline: true
+                    },
+                    {
+                        name: '💳 Paiement',
+                        value: data.paymentMethod,
+                        inline: true
+                    },
+                    {
+                        name: '👤 Client',
+                        value: data.clientName,
+                        inline: true
+                    },
+                    {
+                        name: '🔑 ID Client',
+                        value: data.clientId,
+                        inline: true
+                    },
+                    {
+                        name: '📅 Date',
+                        value: new Date().toLocaleString('fr-FR'),
+                        inline: true
+                    }
+                ],
+                footer: {
+                    text: 'Astra Studios - Boutique Automatisée'
+                },
+                timestamp: new Date().toISOString()
+            };
+
+            try {
+                const response = await fetch(webhookUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        username: 'Astra Studios Bot',
+                        avatar_url: 'https://cdn.discordapp.com/embed/avatars/0.png',
+                        embeds: [embed]
+                    })
+                });
+
+                if (response.ok) {
+                    console.log('✅ Notification Discord envoyée');
+                } else {
+                    console.error('❌ Erreur webhook Discord');
+                }
+            } catch (error) {
+                console.error('❌ Erreur lors de l\'envoi:', error);
+            }
+        }
+
+        function saveWebhook() {
+            const url = document.getElementById('webhookUrl').value.trim();
+            
+            if (!url) {
+                alert('❌ Veuillez entrer une URL de webhook');
+                return;
+            }
+            
+            if (!url.includes('discord.com/api/webhooks/')) {
+                alert('❌ URL de webhook invalide\nFormat attendu: https://discord.com/api/webhooks/...');
+                return;
+            }
+            
+            webhookUrl = url;
+            setCookie('astra_webhook', webhookUrl);
+            alert('✅ Webhook Discord sauvegardé !\n\nVous recevrez désormais les notifications de vente sur Discord.');
+        }
+
+        // ========== AUTHENTIFICATION ==========
+        function loginGoogle() {
+            const clientId = 'CLI' + Math.random().toString(36).substr(2, 9).toUpperCase();
+            
+            currentUser = {
+                name: 'Utilisateur Astra',
+                email: 'user' + Math.floor(Math.random() * 1000) + '@astra.fr',
+                clientId: clientId,
+                isVendor: false,
+                joinDate: new Date().toLocaleDateString('fr-FR')
+            };
+            
+            const existingClient = clients.find(c => c.email === currentUser.email);
+            if (!existingClient) {
+                clients.push({
+                    clientId: clientId,
+                    name: currentUser.name,
+                    email: currentUser.email,
+                    joinDate: currentUser.joinDate,
+                    purchases: 0
+                });
+                setCookie('astra_clients', clients);
+            }
+            
+            setCookie('astra_user', currentUser);
+            updateUserUI();
+            closeModal('loginModal');
+            alert('✅ Connexion réussie !\nVotre ID client: ' + clientId);
+            updateStats();
+        }
+
+        function loginVendor() {
+            const code = document.getElementById('vendorCodeInput').value.trim();
+            
+            if (code !== VENDOR_CODE) {
+                alert('❌ Code vendeur incorrect\n\nCode demo: ASTRA2025');
+                return;
+            }
+            
+            currentUser = {
+                name: 'Vendeur Astra',
+                email: 'vendor@astra.fr',
+                clientId: 'VENDOR001',
+                isVendor: true,
+                joinDate: new Date().toLocaleDateString('fr-FR')
+            };
+            
+            setCookie('astra_user', currentUser);
+            updateUserUI();
+            closeModal('loginModal');
+            alert('✅ Connexion vendeur réussie !');
+            showSection('vendor');
+        }
+
+        function updateUserUI() {
+            const userActions = document.getElementById('userActions');
+            
+            userActions.innerHTML = `
+                <div class="user-profile">
+                    <div class="user-avatar">${currentUser.name.charAt(0)}</div>
+                    <div>
+                        <div style="font-weight: 600; color: white;">${currentUser.name}</div>
+                        <div class="client-id">ID: ${currentUser.clientId}</div>
+                    </div>
+                </div>
+                ${currentUser.isVendor ? '<button class="btn btn-outline" id="btnVendor">👨‍💼 Panel Vendeur</button>' : ''}
+                <button class="btn btn-primary cart-btn" id="btnCart2">
+                    🛒
+                    <span class="cart-count">${cart.length}</span>
+                </button>
+                <button class="btn btn-outline" id="btnLogout">Déconnexion</button>
+            `;
+            
+            document.getElementById('btnCart2').addEventListener('click', openCart);
+            document.getElementById('btnLogout').addEventListener('click', logout);
+            if (currentUser.isVendor) {
+                document.getElementById('btnVendor').addEventListener('click', () => showSection('vendor'));
+            }
+        }
+
+        function logout() {
+            if (confirm('Voulez-vous vraiment vous déconnecter ?')) {
+                currentUser = null;
+                setCookie('astra_user', null);
+                location.reload();
+            }
+        }
+
+        // ========== NAVIGATION ==========
+        function showSection(section) {
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            
+            document.getElementById('productsSection').style.display = section === 'products' ? 'block' : 'none';
+            document.getElementById('teamSection').style.display = section === 'team' ? 'block' : 'none';
+            document.getElementById('vendorSection').style.display = section === 'vendor' ? 'block' : 'none';
+            
+            if (section === 'products') document.getElementById('navBoutique').classList.add('active');
+            if (section === 'team') document.getElementById('navTeam').classList.add('active');
+            if (section === 'vendor') renderVendorStats();
+        }
+
+        function showAdminTab(tab) {
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.admin-content').forEach(c => c.classList.remove('active'));
+            
+            document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
+            document.getElementById(tab + 'Content').classList.add('active');
+            
+            if (tab === 'stats') renderVendorStats();
+            if (tab === 'products') renderVendorProducts();
+            if (tab === 'clients') renderVendorClients();
+        }
+
+        // ========== PANEL VENDEUR ==========
+        function renderVendorStats() {
+            const tbody = document.getElementById('statsTableBody');
+            const sorted = [...products].sort((a, b) => b.views - a.views);
+            
+            tbody.innerHTML = sorted.map(p => `
+                <tr>
+                    <td>${p.emoji} ${p.name}</td>
+                    <td>${p.views}</td>
+                    <td>${p.clicks}</td>
+                    <td>${p.sales}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderVendorProducts() {
+            const tbody = document.getElementById('productsTableBody');
+            tbody.innerHTML = products.map(p => `
+                <tr>
+                    <td>${p.id}</td>
+                    <td>${p.emoji} ${p.name}</td>
+                    <td>${p.price}€</td>
+                    <td>${p.salePrice}€</td>
+                    <td>${p.robux} R$</td>
+                    <td>
+                        <button onclick="deleteProduct(${p.id})" class="btn" style="background: #ef4444; color: white; padding: 8px 15px;">
+                            Supprimer
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderVendorClients() {
+            const tbody = document.getElementById('clientsTableBody');
+            tbody.innerHTML = clients.map(c => `
+                <tr>
+                    <td>${c.clientId}</td>
+                    <td>${c.name}</td>
+                    <td>${c.email}</td>
+                    <td>${c.joinDate}</td>
+                    <td>${c.purchases || 0}</td>
+                </tr>
+            `).join('');
+        }
+
+        function addProduct() {
+            const name = document.getElementById('inputName').value;
+            const desc = document.getElementById('inputDesc').value;
+            const price = parseFloat(document.getElementById('inputPrice').value);
+            const salePrice = parseFloat(document.getElementById('inputSalePrice').value);
+            const robux = parseInt(document.getElementById('inputRobux').value);
+            const emoji = document.getElementById('inputEmoji').value;
+            
+            if (!name || !desc || !price || !salePrice || !robux || !emoji) {
+                alert('❌ Veuillez remplir tous les champs');
+                return;
+            }
+            
+            const newProduct = {
+                id: products.length + 1,
+                name,
+                desc,
+                price,
+                salePrice,
+                robux,
+                emoji,
+                views: 0,
+                clicks: 0,
+                sales: 0
+            };
+            
+            products.push(newProduct);
+            setCookie('astra_products', products);
+            
+            document.getElementById('inputName').value = '';
+            document.getElementById('inputDesc').value = '';
+            document.getElementById('inputPrice').value = '';
+            document.getElementById('inputSalePrice').value = '';
+            document.getElementById('inputRobux').value = '';
+            document.getElementById('inputEmoji').value = '';
+            
+            alert('✅ Produit ajouté avec succès !');
+            renderProducts();
+            updateStats();
+        }
+
+        function deleteProduct(id) {
+            if (!confirm('Voulez-vous vraiment supprimer ce produit ?')) return;
+            
+            products = products.filter(p => p.id !== id);
+            setCookie('astra_products', products);
+            renderVendorProducts();
+            renderProducts();
+            updateStats();
+            alert('✅ Produit supprimé');
+        }
+
+        // ========== MODALS ==========
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        // ========== DÉMARRAGE ==========
+        init();
+    </script>
+</body>
+</html>
